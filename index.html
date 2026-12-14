@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Montse Pérez González | Criminología y Derecho</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Syne (urbana/editorial), Plus Jakarta Sans (legible/moderna) y Space Mono (etiquetas Y2K) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Syne', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['Space Mono', 'monospace'],
+                    },
+                    colors: {
+                        pastelPink: '#FFD6E7',
+                        softBlush: '#FFF0F6',
+                        hotCherry: '#FF4D94',
+                        deepInk: '#1A1318',
+                        leopardTan: '#F7A8C9',
+                        leopardSpot: '#2A1B24',
+                        creamBase: '#FFF9FB'
+                    },
+                    boxShadow: {
+                        'brutal': '6px 6px 0px #1A1318',
+                        'brutal-sm': '3px 3px 0px #1A1318',
+                        'brutal-lg': '10px 10px 0px #1A1318',
+                        'brutal-pink': '5px 5px 0px #FF4D94',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo base con patrón de leopardo rosa pastel y crema personalizado en SVG */
+        body {
+            background-color: #FFD6E7;
+            background-image: url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='180' height='180' fill='%23FFD6E7'/%3E%3Cg fill='none' fill-rule='evenodd'%3E%3C!-- Mancha 1 --%3E%3Cpath d='M34 26c9-4 20 2 22 11 2 8-5 17-14 18-9 2-18-5-18-14 0-7 4-12 10-15z' fill='%23F49EC4'/%3E%3Cpath d='M31 23c6-3 15-1 19 4M57 34c2 6-1 14-6 18M25 38c-1 7 4 14 11 16' stroke='%2323171E' stroke-width='3.8' stroke-linecap='round'/%3E%3C!-- Mancha 2 --%3E%3Cpath d='M122 32c10-2 19 6 18 15-1 9-10 15-19 13-9-2-14-11-11-19 2-5 6-8 12-9z' fill='%23F49EC4'/%3E%3Cpath d='M118 28c8-2 17 2 21 9M141 46c-2 7-9 12-16 12M108 39c-2 6 0 13 5 17' stroke='%2323171E' stroke-width='3.6' stroke-linecap='round'/%3E%3C!-- Mancha 3 --%3E%3Cpath d='M78 82c11-3 21 5 20 15-1 10-11 16-21 14-9-2-15-12-11-20 2-5 6-8 12-9z' fill='%23FFF0F6'/%3E%3Cpath d='M75 78c8-2 17 2 21 8M99 95c-1 8-8 14-16 15M64 89c-2 7 1 14 7 18' stroke='%2323171E' stroke-width='4' stroke-linecap='round'/%3E%3C!-- Mancha 4 --%3E%3Cpath d='M26 126c8-5 19-1 22 8 3 9-3 18-12 20-9 2-18-4-19-13-1-6 3-12 9-15z' fill='%23FFF0F6'/%3E%3Cpath d='M23 122c7-4 16-2 21 3M50 133c2 7-1 15-7 19M17 137c-1 7 4 14 11 16' stroke='%2323171E' stroke-width='3.5' stroke-linecap='round'/%3E%3C!-- Mancha 5 --%3E%3Cpath d='M134 122c9-3 18 4 18 13 0 9-8 16-17 15-9-1-15-9-13-18 1-5 6-9 12-10z' fill='%23F49EC4'/%3E%3Cpath d='M131 118c7-2 15 1 19 7M153 134c0 7-6 13-13 15M120 130c-2 6 0 13 6 17' stroke='%2323171E' stroke-width='3.8' stroke-linecap='round'/%3E%3C!-- Detalles pequeños --%3E%3Ccircle cx='85' cy='28' r='4.5' fill='%2323171E'/%3E%3Ccircle cx='22' cy='82' r='4' fill='%2323171E'/%3E%3Ccircle cx='158' cy='84' r='5' fill='%2323171E'/%3E%3Ccircle cx='86' cy='154' r='4.5' fill='%2323171E'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 180px 180px;
+            overflow-x: hidden;
+        }
+
+        /* Franja interior de leopardo sutil dentro de la tarjeta */
+        .leopard-banner {
+            background-color: #FFAED0;
+            background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='120' height='120' fill='%23FFAED0'/%3E%3Cg fill='none'%3E%3Cpath d='M24 20c7-3 15 2 16 9 1 7-4 13-11 14-7 1-14-4-14-11 0-5 3-10 9-12z' fill='%23FFE3EF'/%3E%3Cpath d='M21 17c5-2 12-1 15 3M41 26c1 5-1 11-5 14M16 29c-1 5 3 11 8 12' stroke='%231A1318' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M82 25c8-2 15 4 14 11-1 7-8 12-15 10-7-2-11-9-8-15 1-4 4-5 9-6z' fill='%23FF85B8'/%3E%3Cpath d='M79 22c6-2 13 1 16 7M97 36c-1 6-7 10-13 10M71 31c-2 5 0 10 4 13' stroke='%231A1318' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M52 68c8-2 16 4 15 12-1 8-9 13-16 11-7-2-12-10-9-16 2-4 5-6 10-7z' fill='%23FFE3EF'/%3E%3Cpath d='M49 65c6-2 14 1 17 6M68 79c-1 6-6 11-13 12M41 74c-2 6 1 11 6 14' stroke='%231A1318' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='88' r='3.5' fill='%231A1318'/%3E%3Ccircle cx='98' cy='86' r='4' fill='%231A1318'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 110px 110px;
+        }
+
+        /* Efecto 3D Perspective para la tarjeta */
+        .perspective-container {
+            perspective: 1200px;
+        }
+
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+            will-change: transform;
+        }
+
+        /* Animación de marquee urbano */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 18s linear infinite;
+        }
+
+        /* Animación flotante para stickers */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(-6deg); }
+            50% { transform: translateY(-6px) rotate(-2deg); }
+        }
+
+        @keyframes floatSlowReverse {
+            0%, 100% { transform: translateY(0px) rotate(8deg); }
+            50% { transform: translateY(-5px) rotate(12deg); }
+        }
+
+        .sticker-float-1 {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        .sticker-float-2 {
+            animation: floatSlowReverse 4.5s ease-in-out infinite;
+        }
+
+        /* Animación de entrada del mensaje secreto */
+        @keyframes popReveal {
+            0% {
+                opacity: 0;
+                transform: scale(0.82) translateY(10px) rotate(-2deg);
+            }
+            65% {
+                opacity: 1;
+                transform: scale(1.04) translateY(-2px) rotate(1deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0px) rotate(0deg);
+            }
+        }
+
+        .secret-revealed {
+            animation: popReveal 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Brillo holográfico sutil al pasar el ratón por botones */
+        .btn-urban {
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+        }
+
+        .btn-urban:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #1A1318;
+        }
+
+        .btn-urban:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #1A1318;
+        }
+
+        /* Canvas de partículas de confeti/destellos */
+        #sparkle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="min-h-screen w-full flex flex-col items-center justify-center p-4 sm:p-6 md:p-8 text-deepInk selection:bg-hotCherry selection:text-white">
+
+    <!-- Canvas para efectos de destellos y confeti al abrir el mensaje secreto -->
+    <canvas id="sparkle-canvas"></canvas>
+
+    <!-- Notificación Toast Flotante (sin usar alert()) -->
+    <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+        <div class="bg-deepInk text-white font-mono text-xs sm:text-sm px-4 py-2.5 rounded-full border-2 border-pastelPink shadow-brutal-pink flex items-center gap-2">
+            <span>✨</span>
+            <span id="toast-text">Enlace copiado al portapapeles</span>
+        </div>
+    </div>
+
+    <!-- Contenedor Principal con Perspectiva 3D -->
+    <main class="perspective-container w-full max-w-[440px] my-auto relative z-10">
+
+        <!-- Stickers Urbanos Flotantes Decorativos (Interactivos al clic) -->
+        <button onclick="triggerStickerBurst(event, '⚖️')" aria-label="Sticker Balanza de la Justicia"
+            class="sticker-float-1 absolute -top-4 -left-3 sm:-left-6 z-20 bg-white border-2 border-deepInk rounded-2xl p-2.5 shadow-brutal-sm hover:scale-110 active:scale-95 transition-transform cursor-pointer"
+            title="Justicia & Ley">
+            <!-- SVG Balanza de la Justicia Estilizada -->
+            <svg class="w-7 h-7 text-deepInk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v18"/>
+                <path d="M8 21h8"/>
+                <path d="M5 7h14"/>
+                <path d="M5 7l-3 7h6l-3-7z" fill="#FFD6E7"/>
+                <path d="M19 7l-3 7h6l-3-7z" fill="#FF4D94"/>
+            </svg>
+        </button>
+
+        <button onclick="triggerStickerBurst(event, '🔍')" aria-label="Sticker Lupa Forense"
+            class="sticker-float-2 absolute -top-3 -right-2 sm:-right-5 z-20 bg-hotCherry text-white border-2 border-deepInk rounded-full p-2.5 shadow-brutal-sm hover:scale-110 active:scale-95 transition-transform cursor-pointer"
+            title="Criminología & Análisis">
+            <!-- SVG Lupa Forense + Estrella -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7" fill="#FFF0F6" stroke="#1A1318"/>
+                <path d="M20 20l-3.5-3.5" stroke="#1A1318"/>
+                <path d="M11 8v6M8 11h6" stroke="#FF4D94" stroke-width="2"/>
+            </svg>
+        </button>
+
+        <!-- Tarjeta Digital Principal -->
+        <article id="business-card" class="tilt-card bg-creamBase/95 backdrop-blur-md border-[3px] border-deepInk rounded-[28px] shadow-brutal-lg overflow-hidden relative">
+
+            <!-- Barra Superior estilo Ticket / Credencial Urbana -->
+            <div class="bg-deepInk text-pastelPink px-4 py-2 flex items-center justify-between border-b-[3px] border-deepInk font-mono text-[11px] tracking-wider uppercase">
+                <div class="flex items-center gap-2">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-hotCherry animate-pulse"></span>
+                    <span class="font-bold text-white">ID // MPG-2026</span>
+                </div>
+                <button id="status-badge" onclick="cycleStatus()" class="bg-pastelPink/15 hover:bg-pastelPink/25 text-pastelPink px-2.5 py-0.5 rounded-full border border-pastelPink/40 transition-colors cursor-pointer flex items-center gap-1" title="Pulsa para cambiar estado">
+                    <span id="status-text">MADRID • ONLINE</span>
+                </button>
+            </div>
+
+            <!-- Cabecera con Estampado Leopardo Rosa -->
+            <div class="leopard-banner h-28 sm:h-32 w-full border-b-[3px] border-deepInk relative flex items-end justify-center">
+                <!-- Cinta adhesiva decorativa estilo collage urbano -->
+                <div class="absolute top-3 left-4 bg-white/90 border border-deepInk px-2.5 py-0.5 rounded-md -rotate-3 font-mono text-[10px] font-bold shadow-xs">
+                    ★ LEGAL & CRIME BADDIE
+                </div>
+
+                <!-- Botón rápido compartir/copiar tarjeta -->
+                <button onclick="copyProfileCard()" aria-label="Copiar datos de contacto"
+                    class="absolute top-3 right-3 bg-white hover:bg-softBlush text-deepInk border-2 border-deepInk rounded-xl p-2 shadow-brutal-sm active:translate-y-0.5 transition-all cursor-pointer"
+                    title="Copiar tarjeta">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Contenido Central de la Tarjeta -->
+            <div class="px-5 sm:px-7 pb-7 pt-0 flex flex-col items-center text-center relative">
+
+                <!-- Monograma / Insignia Estilizada MPG -->
+                <div class="-mt-14 mb-4 relative group cursor-pointer" onclick="triggerStickerBurst(event, '💖')">
+                    <div class="w-26 h-26 sm:w-28 sm:h-28 rounded-[24px] bg-gradient-to-br from-pastelPink via-white to-leopardTan border-[3px] border-deepInk shadow-brutal flex flex-col items-center justify-center relative overflow-hidden transition-transform duration-300 group-hover:rotate-3">
+                        <!-- Aro interior decorativo -->
+                        <div class="absolute inset-1.5 border border-dashed border-deepInk/40 rounded-[18px]"></div>
+                        <!-- Iniciales MPG -->
+                        <span class="font-display font-extrabold text-3xl sm:text-4xl tracking-tighter text-deepInk leading-none">
+                            MPG
+                        </span>
+                        <span class="font-mono text-[9px] font-bold uppercase tracking-widest text-hotCherry mt-1">
+                            EST. LAW & CRIM
+                        </span>
+                    </div>
+                    <!-- Pequeña estrella Y2K en la esquina del avatar -->
+                    <div class="absolute -bottom-2 -right-2 bg-deepInk text-pastelPink rounded-full p-1.5 border-2 border-white shadow-xs">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Nombre Destacado -->
+                <h1 class="font-display font-extrabold text-2xl sm:text-[28px] leading-[1.1] tracking-tight text-deepInk uppercase mb-2.5">
+                    MONTSE PÉREZ GONZÁLEZ
+                </h1>
+
+                <!-- Carrera / Subtítulo con diseño de etiqueta destacada -->
+                <div class="w-full bg-softBlush border-2 border-deepInk rounded-2xl px-3.5 py-2.5 mb-4 shadow-brutal-sm">
+                    <p class="font-sans font-extrabold text-xs sm:text-sm tracking-wide text-deepInk uppercase leading-snug">
+                        DOBLE GRADO DE CRIMINOLOGÍA Y DERECHO
+                    </p>
+                </div>
+
+                <!-- Pills / Etiquetas Urbanas -->
+                <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-6">
+                    <span class="font-mono text-[11px] font-bold bg-pastelPink text-deepInk border-[1.5px] border-deepInk px-3 py-1 rounded-full">
+                        ⚖️ Derecho
+                    </span>
+                    <span class="font-mono text-[11px] font-bold bg-white text-deepInk border-[1.5px] border-deepInk px-3 py-1 rounded-full">
+                        🔍 Criminología
+                    </span>
+                    <span class="font-mono text-[11px] font-bold bg-deepInk text-pastelPink border-[1.5px] border-deepInk px-3 py-1 rounded-full">
+                        📍 Madrid
+                    </span>
+                    <span class="font-mono text-[11px] font-bold bg-hotCherry text-white border-[1.5px] border-deepInk px-3 py-1 rounded-full">
+                        🐆 Urban Chic
+                    </span>
+                </div>
+
+                <!-- Botones Principales de Redes Sociales -->
+                <div class="w-full flex flex-col gap-3 mb-4">
+                    <!-- Botón LinkedIn -->
+                    <a href="https://www.linkedin.com/in/montsepérezgonzález?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-urban w-full bg-white hover:bg-softBlush text-deepInk border-[2.5px] border-deepInk rounded-2xl px-4 py-3.5 shadow-brutal-sm flex items-center justify-between group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-pastelPink border-2 border-deepInk flex items-center justify-center text-deepInk group-hover:bg-hotCherry group-hover:text-white transition-colors">
+                                <!-- Icono LinkedIn SVG -->
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                                </svg>
+                            </div>
+                            <div class="text-left">
+                                <span class="block font-sans font-extrabold text-sm sm:text-base leading-none">LinkedIn</span>
+                                <span class="font-mono text-[11px] text-deepInk/70">Perfil Profesional & Jurídico</span>
+                            </div>
+                        </div>
+                        <span class="font-mono font-bold text-lg group-hover:translate-x-1 transition-transform">↗</span>
+                    </a>
+
+                    <!-- Botón Instagram -->
+                    <a href="https://www.instagram.com/monssperezzz/?__d=1"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-urban w-full bg-pastelPink hover:bg-[#FFC2DC] text-deepInk border-[2.5px] border-deepInk rounded-2xl px-4 py-3.5 shadow-brutal-sm flex items-center justify-between group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-white border-2 border-deepInk flex items-center justify-center text-deepInk group-hover:bg-deepInk group-hover:text-pastelPink transition-colors">
+                                <!-- Icono Instagram SVG -->
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </div>
+                            <div class="text-left">
+                                <span class="block font-sans font-extrabold text-sm sm:text-base leading-none">Instagram</span>
+                                <span class="font-mono text-[11px] text-deepInk/80">@monssperezzz</span>
+                            </div>
+                        </div>
+                        <span class="font-mono font-bold text-lg group-hover:translate-x-1 transition-transform">↗</span>
+                    </a>
+                </div>
+
+                <!-- Botón Interactivo Mensaje Secreto -->
+                <div class="w-full pt-1">
+                    <button id="secret-btn"
+                            onclick="toggleSecretMessage(event)"
+                            aria-expanded="false"
+                            aria-controls="secret-box"
+                            class="btn-urban w-full bg-deepInk hover:bg-[#2C1E27] text-white border-[2.5px] border-deepInk rounded-2xl px-4 py-3.5 shadow-brutal-pink flex items-center justify-center gap-2.5 cursor-pointer font-sans font-extrabold text-sm sm:text-base tracking-wide">
+                        <span id="secret-btn-icon" class="text-lg">🔒</span>
+                        <span id="secret-btn-label">Mensaje Secreto ✨</span>
+                    </button>
+
+                    <!-- Caja Desplegable del Mensaje Secreto -->
+                    <div id="secret-box" class="hidden mt-3.5">
+                        <div class="secret-revealed leopard-banner border-[2.5px] border-deepInk rounded-2xl p-4 shadow-brutal-sm relative overflow-hidden">
+                            <div class="bg-white/95 backdrop-blur-xs border-2 border-deepInk rounded-xl px-4 py-3.5 flex flex-col items-center justify-center gap-1.5">
+                                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-hotCherry">
+                                    ★ VEREDICTO FINAL ★
+                                </span>
+                                <p class="font-display font-extrabold text-xl sm:text-2xl text-deepInk tracking-tight">
+                                    "Guapa, lista y jurista"
+                                </p>
+                                <button onclick="launchConfetti(window.innerWidth / 2, window.innerHeight / 2)"
+                                        class="mt-1 font-mono text-[11px] font-bold underline decoration-hotCherry decoration-2 underline-offset-2 text-deepInk/80 hover:text-hotCherry cursor-pointer">
+                                    + lanzar más destellos ✨
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Cinta Inferior Animada Estilo Marquee Urbano -->
+            <div class="bg-deepInk text-pastelPink border-t-[3px] border-deepInk py-2 overflow-hidden select-none">
+                <div class="animate-marquee font-mono text-[11px] font-bold tracking-widest uppercase">
+                    <span class="mx-3">★ CRIMINOLOGÍA & DERECHO</span>
+                    <span class="mx-3 text-hotCherry">✦</span>
+                    <span class="mx-3">MONTSE PÉREZ GONZÁLEZ</span>
+                    <span class="mx-3 text-hotCherry">✦</span>
+                    <span class="mx-3">GUAPA, LISTA Y JURISTA</span>
+                    <span class="mx-3 text-hotCherry">✦</span>
+                    <span class="mx-3">CRIMINOLOGÍA & DERECHO</span>
+                    <span class="mx-3 text-hotCherry">✦</span>
+                    <span class="mx-3">MONTSE PÉREZ GONZÁLEZ</span>
+                    <span class="mx-3 text-hotCherry">✦</span>
+                    <span class="mx-3">GUAPA, LISTA Y JURISTA</span>
+                    <span class="mx-3 text-hotCherry">✦</span>
+                </div>
+            </div>
+
+        </article>
+    </main>
+
+    <script>
+        // ==========================================
+        // 1. ESTADOS INTERACTIVOS EN LA CABECERA
+        // ==========================================
+        const statuses = [
+            "MADRID • ONLINE",
+            "FUTURE LEGAL BOSS ⚖️",
+            "CRIME & LAW ARCHIVE 🔍",
+            "AESTHETIC JURISTA ✨"
+        ];
+        let currentStatusIndex = 0;
+
+        function cycleStatus() {
+            currentStatusIndex = (currentStatusIndex + 1) % statuses.length;
+            const statusText = document.getElementById('status-text');
+            statusText.textContent = statuses[currentStatusIndex];
+        }
+
+        // ==========================================
+        // 2. MENSAJE SECRETO INTERACTIVO
+        // ==========================================
+        let isSecretOpen = false;
+
+        function toggleSecretMessage(event) {
+            const secretBox = document.getElementById('secret-box');
+            const secretBtn = document.getElementById('secret-btn');
+            const secretLabel = document.getElementById('secret-btn-label');
+            const secretIcon = document.getElementById('secret-btn-icon');
+
+            isSecretOpen = !isSecretOpen;
+
+            if (isSecretOpen) {
+                secretBox.classList.remove('hidden');
+                secretBtn.setAttribute('aria-expanded', 'true');
+                secretLabel.textContent = 'Ocultar Mensaje Secreto';
+                secretIcon.textContent = '🔓';
+
+                // Obtener coordenadas del clic o centro del botón para lanzar destellos
+                const rect = secretBtn.getBoundingClientRect();
+                const originX = event && event.clientX ? event.clientX : rect.left + rect.width / 2;
+                const originY = event && event.clientY ? event.clientY : rect.top + rect.height / 2;
+                launchConfetti(originX, originY);
+            } else {
+                secretBox.classList.add('hidden');
+                secretBtn.setAttribute('aria-expanded', 'false');
+                secretLabel.textContent = 'Mensaje Secreto ✨';
+                secretIcon.textContent = '🔒';
+            }
+        }
+
+        // ==========================================
+        // 3. COPIAR INFORMACIÓN DE CONTACTO (SIN ALERT)
+        // ==========================================
+        function copyProfileCard() {
+            const cardInfo = "Montse Pérez González — Doble Grado de Criminología y Derecho | LinkedIn: https://www.linkedin.com/in/montsepérezgonzález | Instagram: @monssperezzz";
+            
+            const tempInput = document.createElement('textarea');
+            tempInput.value = cardInfo;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast("¡Tarjeta de Montse copiada! 💖");
+            } catch (err) {
+                showToast("No se pudo copiar automáticamente");
+            }
+            
+            document.body.removeChild(tempInput);
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = message;
+
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2600);
+        }
+
+        // ==========================================
+        // 4. EFECTO 3D TILT SUAVE EN LA TARJETA
+        // ==========================================
+        const card = document.getElementById('business-card');
+        const container = document.querySelector('.perspective-container');
+
+        function handleTilt(clientX, clientY) {
+            const rect = container.getBoundingClientRect();
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            // Ángulo máximo sutil (5 grados) para mantener legibilidad y elegancia
+            const rotateX = ((y - centerY) / centerY) * -5;
+            const rotateY = ((x - centerX) / centerX) * 5;
+
+            card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+        }
+
+        function resetTilt() {
+            card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        }
+
+        container.addEventListener('mousemove', (e) => {
+            handleTilt(e.clientX, e.clientY);
+        });
+
+        container.addEventListener('mouseleave', resetTilt);
+
+        container.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                handleTilt(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        container.addEventListener('touchend', resetTilt);
+
+        // ==========================================
+        // 5. SISTEMA DE PARTÍCULAS Y DESTELLOS CANVAS
+        // ==========================================
+        const canvas = document.getElementById('sparkle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationFrameId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const palette = ['#FF4D94', '#FFD6E7', '#1A1318', '#FFFFFF', '#FF85B8'];
+        const symbols = ['✦', '★', '💖', '✨', '⚖️'];
+
+        class Particle {
+            constructor(x, y, customSymbol = null) {
+                this.x = x;
+                this.y = y;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 6 + 2.5;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed - 2.5;
+                this.gravity = 0.16;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.018 + 0.012;
+                this.size = Math.random() * 12 + 10;
+                this.color = palette[Math.floor(Math.random() * palette.length)];
+                this.symbol = customSymbol || symbols[Math.floor(Math.random() * symbols.length)];
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.15;
+            }
+
+            update() {
+                this.vx *= 0.98;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+                this.rotation += this.rotationSpeed;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.font = `${this.size}px sans-serif`;
+                ctx.fillStyle = this.color;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(this.symbol, 0, 0);
+                ctx.restore();
+            }
+        }
+
+        function launchConfetti(x, y, customSymbol = null) {
+            const count = customSymbol ? 18 : 36;
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle(x, y, customSymbol));
+            }
+            if (!animationFrameId) {
+                animateParticles();
+            }
+        }
+
+        function triggerStickerBurst(event, emoji) {
+            const rect = event.currentTarget.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            launchConfetti(x, y, emoji);
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].alpha <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            if (particles.length > 0) {
+                animationFrameId = requestAnimationFrame(animateParticles);
+            } else {
+                animationFrameId = null;
+            }
+        }
+    </script>
+</body>
+</html>
